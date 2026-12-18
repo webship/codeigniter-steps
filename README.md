@@ -2,6 +2,10 @@
 
 # codeigniter-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/codeigniter-steps) · [GitHub](https://github.com/webship/codeigniter-steps) · [Issues](https://github.com/webship/codeigniter-steps/issues) · [Releases](https://github.com/webship/codeigniter-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/codeigniter-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing CodeIgniter apps with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -162,8 +166,12 @@ Not tested: completing a registration (the suite never creates an account), the 
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/codeigniter-steps
+npm install --save-dev webship-js @webship-js/codeigniter-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-codeigniter`](https://webship.co/docs/webship-workspace/1.0.x/plugins/codeigniter) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-codeigniter#install).
 
 ## Quick start
 
@@ -255,6 +263,19 @@ only what the app decides.
 - **Failures say what was found.** `Expected access to /admin, but it turned
   the browser away to / (a redirect (HTTP 302) to /).` with a hint on where to
   look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of CodeIgniter (the build makes them with its own tools).
+
+| User | Role in CodeIgniter | What they can do |
+| --- | --- | --- |
+| `admin` | group admin | Admin area |
+| `developer` | group developer | admin.settings permission |
+| `user` | group user | Default group |
+| `banned` | group user, banned | Login refused |
+
+Roles as CodeIgniter documents them: https://shield.codeigniter.com/1.4/quick_start_guide/using_authorization/
 
 ## Accounts
 
