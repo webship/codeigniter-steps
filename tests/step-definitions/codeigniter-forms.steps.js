@@ -88,14 +88,14 @@ function says(lines, text) {
 
 /**
  * Assert a message the page shows, by its kind: an error ("Unable to log you
- * in. Please check your password."), a success ("You have successfully logged
+ * in. Please check your credentials."), a success ("You have successfully logged
  * out."), a warning or an information. The message is a line of a message box
  * of the page (`role="alert"` or `role="status"`, marked by its kind: an
  * `alert-danger` box is an error, `alert-success` a success); a box that
  * lists several errors (a refused form) holds one per line. The step waits
  * for the message, so it holds right after the press that sent the form.
  *
- * Example #1: Then I should see the error message "Unable to log you in. Please check your password."
+ * Example #1: Then I should see the error message "Unable to log you in. Please check your credentials."
  * Example #2: Then I should see the success message "You have successfully logged out."
  * Example #3: And I should see the error message "The Email Address field must contain a unique value."
  * Example #4: Then we should not see the error message "Unable to log you in. Please check your credentials."
