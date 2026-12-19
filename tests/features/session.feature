@@ -12,11 +12,11 @@ Feature: The session
     And I should see the welcome page
     And I should be logged in as "user"
 
-  Scenario: A wrong password is refused with the error message of the login page
+  Scenario: A wrong password is refused with the same error message as an unknown address
     Given I am an anonymous user
     When I log in with the email "user@example.com" and the password "wrong-password"
     Then I should see the login form
-    And I should see the error message "Unable to log you in. Please check your password."
+    And I should see the error message "Unable to log you in. Please check your credentials."
     And the "Email Address" field should hold the email of "user"
     And I should not be logged in
 

@@ -9,26 +9,26 @@ Feature: Assertions that must fail: forms, messages, groups and permissions
     When I log in with the email "user@example.com" and the password "wrong-password"
     Then the "Email Address" field should hold the email of "admin"
 
-  Scenario: The error of an unknown address, where the address is known
-    Fails with: Expected the error message "Unable to log you in. Please check your credentials." (https://codeignitersteps.ddev.site/login). The error messages: "Unable to log you in. Please check your password.".
+  Scenario: An error message the login page does not give
+    Fails with: Expected the error message "Unable to log you in. Please check your password." (https://codeignitersteps.ddev.site/login). The error messages: "Unable to log you in. Please check your credentials.".
     Given I am an anonymous user
     When I log in with the email "user@example.com" and the password "wrong-password"
-    Then I should see the error message "Unable to log you in. Please check your credentials."
+    Then I should see the error message "Unable to log you in. Please check your password."
 
   Scenario: An error message that is on the page
-    Fails with: Expected not to see the error message "Unable to log you in. Please check your password.", but the page shows it
+    Fails with: Expected not to see the error message "Unable to log you in. Please check your credentials.", but the page shows it
     Given I am an anonymous user
     When I log in with the email "user@example.com" and the password "wrong-password"
-    Then I should not see the error message "Unable to log you in. Please check your password."
+    Then I should not see the error message "Unable to log you in. Please check your credentials."
 
   Scenario: A success message where the page shows an error
-    Fails with: Expected the success message "You have successfully logged out." (https://codeignitersteps.ddev.site/login). The page shows no success message. Other messages: error: "Unable to log you in. Please check your password.".
+    Fails with: Expected the success message "You have successfully logged out." (https://codeignitersteps.ddev.site/login). The page shows no success message. Other messages: error: "Unable to log you in. Please check your credentials.".
     Given I am an anonymous user
     When I log in with the email "user@example.com" and the password "wrong-password"
     Then I should see the success message "You have successfully logged out."
 
   Scenario: No error message, where the page shows one
-    Fails with: Expected no error message, but the page shows: "Unable to log you in. Please check your password."
+    Fails with: Expected no error message, but the page shows: "Unable to log you in. Please check your credentials."
     Given I am an anonymous user
     When I log in with the email "user@example.com" and the password "wrong-password"
     Then I should not see any error message
