@@ -359,7 +359,7 @@ One example of each step; the JSDoc block above each definition holds five.
 
 - `When I fill in "Password" with the password of "user"`
 - `Then the "Email Address" field should hold the email of "user"`
-- `Then I should see the error message "Unable to log you in. Please check your password."`
+- `Then I should see the error message "Unable to log you in. Please check your credentials."`
 - `Then I should not see any error message`
 - `Then the "Username" field should block submission as required`
 - `When the security token of the form expires`
